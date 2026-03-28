@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahil Vinayak — Marketing Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f18;
+    --surface: #14141f;
+    --surface2: #1c1c2e;
+    --accent: #7c6af7;
+    --accent2: #b8a9ff;
+    --accent-glow: rgba(124,106,247,0.25);
+    --text: #f0eeff;
+    --text-dim: #8888aa;
+    --text-faint: #444466;
+    --border: rgba(124,106,247,0.18);
+    --font: 'Outfit', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── Custom Cursor ─── */
+  #cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  #cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: left 0.12s ease, top 0.12s ease, width 0.25s, height 0.25s, border-color 0.25s;
+    opacity: 0.5;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ─── Noise Overlay ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* ─── Ambient Gradient Blobs ─── */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+    animation: blobFloat 12s ease-in-out infinite;
+  }
+  .blob-1 { width: 500px; height: 500px; background: rgba(124,106,247,0.12); top: -150px; right: -100px; animation-delay: 0s; }
+  .blob-2 { width: 350px; height: 350px; background: rgba(100,80,220,0.08); bottom: 10%; left: -80px; animation-delay: -6s; }
+  @keyframes blobFloat {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(30px) scale(1.05); }
+  }
+
+  /* ─── Nav ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 24px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,15,0.7);
+    border-bottom: 1px solid rgba(124,106,247,0.08);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-size: 18px; font-weight: 700; letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--text-dim); text-decoration: none; font-size: 14px;
+    font-weight: 400; letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ─── Sections ─── */
+  section {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* ─── Hero ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: 100px;
+    max-width: 100%;
+    padding-left: 10vw; padding-right: 10vw;
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+  .hero-name {
+    font-size: clamp(52px, 8vw, 110px);
+    font-weight: 800; line-height: 0.95;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.35s ease forwards;
+  }
+  .hero-name .line2 { color: var(--accent); display: block; }
+  .hero-title {
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300; color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s ease forwards;
+  }
+  .hero-desc {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--text-dim);
+    max-width: 540px;
+    margin-bottom: 56px;
+    opacity: 0; animation: fadeUp 0.8s 0.65s ease forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s ease forwards;
+  }
+  .btn {
+    padding: 14px 36px; border-radius: 3px;
+    font-family: var(--font); font-size: 14px; font-weight: 600;
+    letter-spacing: 0.5px; cursor: none;
+    text-decoration: none; transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); transform: translateY(-2px); box-shadow: 0 0 50px var(--accent-glow); }
+  .btn-ghost { border: 1.5px solid var(--border); color: var(--text-dim); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute; bottom: 48px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0; animation: fadeIn 1s 1.5s ease forwards;
+  }
+  .hero-scroll span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-faint); }
+  .scroll-line {
+    width: 1px; height: 60px; background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.1)} }
+
+  /* ─── Stat Strip ─── */
+  .stat-strip {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0; margin: 0 0 140px;
+    opacity: 0; transition: opacity 0.8s, transform 0.8s;
+    transform: translateY(30px);
+  }
+  .stat-strip.visible { opacity: 1; transform: translateY(0); }
+  .stat { padding: 0 40px; border-right: 1px solid var(--border); text-align: center; }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-size: 52px; font-weight: 800; line-height: 1;
+    color: var(--accent); letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: 12px; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
+
+  /* ─── Section Header ─── */
+  .section-header { margin-bottom: 72px; }
+  .section-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-size: clamp(36px, 5vw, 64px); font-weight: 800;
+    letter-spacing: -2px; line-height: 1;
+  }
+  .section-title em { font-style: normal; color: var(--accent); }
+
+  /* ─── Experience ─── */
+  #experience { padding-top: 120px; padding-bottom: 140px; }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+    cursor: default;
+  }
+  .exp-item.visible { opacity: 1; transform: translateY(0); }
+  .exp-item:hover .exp-company { color: var(--accent2); }
+  .exp-item:hover .exp-bar { width: 100%; }
+  .exp-meta { padding-right: 40px; }
+  .exp-period {
+    font-size: 11px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .exp-company {
+    font-size: 22px; font-weight: 700; color: var(--text);
+    transition: color 0.3s; line-height: 1.2; margin-bottom: 6px;
+  }
+  .exp-role {
+    font-size: 12px; font-weight: 400; color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .exp-content { padding-left: 40px; border-left: 1px solid var(--border); }
+  .exp-bar {
+    height: 1px; background: var(--accent);
+    width: 0; transition: width 0.5s ease;
+    margin-bottom: 20px;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .exp-bullets li {
+    font-size: 14px; font-weight: 300; line-height: 1.7;
+    color: var(--text-dim);
+    padding-left: 18px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 12px;
+    top: 2px;
+  }
+
+  /* ─── Skills ─── */
+  #skills { padding-top: 120px; padding-bottom: 140px; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 0;
+  }
+  .skill-card {
+    background: var(--surface);
+    padding: 36px 32px;
+    position: relative; overflow: hidden;
+    opacity: 0; transform: scale(0.96);
+    transition: opacity 0.6s, transform 0.6s, background 0.3s;
+  }
+  .skill-card.visible { opacity: 1; transform: scale(1); }
+  .skill-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card:hover { background: var(--surface2); }
+  .skill-num {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--text-faint); margin-bottom: 20px;
+  }
+  .skill-name {
+    font-size: 18px; font-weight: 600; color: var(--text);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .skill-desc { font-size: 13px; font-weight: 300; color: var(--text-dim); line-height: 1.7; }
+
+  /* ─── About / Education ─── */
+  #about { padding-top: 120px; padding-bottom: 140px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p {
+    font-size: 16px; font-weight: 300; line-height: 1.9;
+    color: var(--text-dim); margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--text); font-weight: 600; }
+  .edu-list { display: flex; flex-direction: column; gap: 28px; }
+  .edu-item {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .edu-item:hover { border-color: var(--accent); background: var(--surface); }
+  .edu-degree { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .edu-school { font-size: 13px; font-weight: 400; color: var(--accent); margin-bottom: 4px; }
+  .edu-year { font-size: 11px; font-weight: 400; color: var(--text-faint); letter-spacing: 1px; }
+
+  /* ─── Contact ─── */
+  #contact {
+    padding-top: 120px; padding-bottom: 120px;
+    text-align: center;
+    max-width: 100%; padding-left: 10vw; padding-right: 10vw;
+  }
+  .contact-big {
+    font-size: clamp(40px, 7vw, 90px);
+    font-weight: 800; letter-spacing: -3px; line-height: 1;
+    margin-bottom: 36px;
+  }
+  .contact-big em { font-style: normal; color: var(--accent); }
+  .contact-sub { font-size: 16px; font-weight: 300; color: var(--text-dim); margin-bottom: 56px; }
+  .contact-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: 10px;
+    padding: 16px 32px; border: 1px solid var(--border);
+    color: var(--text-dim); text-decoration: none; font-size: 14px;
+    font-weight: 400; letter-spacing: 0.5px;
+    transition: all 0.25s; border-radius: 2px;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--text); background: var(--surface); transform: translateY(-3px); }
+  .contact-link .icon { font-size: 18px; }
+
+  /* ─── Footer ─── */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 32px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-faint); letter-spacing: 1px;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { gap: 20px; }
+    section { padding: 0 30px; }
+    #hero { padding-left: 30px; padding-right: 30px; }
+    #contact { padding-left: 30px; padding-right: 30px; }
+    .stat-strip { grid-template-columns: repeat(2,1fr); }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 24px; }
+    .stat:last-child, .stat:nth-child(2) { border-bottom: none; }
+    .exp-item { grid-template-columns: 1fr; gap: 24px; }
+    .exp-content { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 24px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── Marquee ─── */
+  .marquee-wrap {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 20px 0; margin-bottom: 140px; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex; gap: 60px;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    font-size: 12px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--text-faint); display: flex; align-items: center; gap: 20px;
+  }
+  .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">S<span>.</span>V</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="hero-eyebrow">Product Marketing Manager · Silverpush · Delhi, India</p>
+  <h1 class="hero-name">
+    Sahil<br>
+    <span class="line2">Vinayak</span>
+  </h1>
+  <p class="hero-title">Brand · Product · B2B · Growth</p>
+  <p class="hero-desc">A dynamic marketing leader with nearly a decade of experience in digital marketing, brand development, and B2B sales enablement in the IT sector and beyond.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    <a href="#experience" class="btn btn-ghost">View My Work</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STAT STRIP -->
+<section>
+  <div class="stat-strip">
+    <div class="stat"><div class="stat-number">9<span style="color:var(--text-dim);font-size:32px">+</span></div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-number">40<span style="color:var(--text-dim);font-size:32px">%</span></div><div class="stat-label">Email Engagement Lift</div></div>
+    <div class="stat"><div class="stat-number">30<span style="color:var(--text-dim);font-size:32px">%</span></div><div class="stat-label">Organic Traffic Growth</div></div>
+    <div class="stat"><div class="stat-number">#1</div><div class="stat-label">India B2B Ranking</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Product Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SEO &amp; Growth <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Development <span class="marquee-dot"></span></span>
+    <span class="marquee-item">B2B Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Campaign Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">ABM Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Team Leadership <span class="marquee-dot"></span></span>
+    <span class="marquee-item">CRM &amp; Analytics <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Product Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Content Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">SEO &amp; Growth <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Brand Development <span class="marquee-dot"></span></span>
+    <span class="marquee-item">B2B Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Campaign Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">ABM Strategy <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Email Marketing <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Team Leadership <span class="marquee-dot"></span></span>
+    <span class="marquee-item">CRM &amp; Analytics <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">Professional Experience</div>
+    <h2 class="section-title">Where I've <em>Made</em><br>an Impact</h2>
+  </div>
+
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Sep 2025 — Present</div>
+        <div class="exp-company">Silverpush</div>
+        <div class="exp-role">Product Marketing Manager</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-bar"></div>
+        <ul class="exp-bullets">
+          <li>Lead product marketing for Zimmer, shaping positioning, messaging, and use case narratives focused on guided journeys, intent capture, and conversion outcomes.</li>
+          <li>Conduct competitive analysis redefining product positioning against platforms like Voiceflow, Landbot, and Yellow.ai — aligning messaging with sales and website communication.</li>
+          <li>Built go-to-market narratives and sales collateral across Silverpush's advertising and AI products, translating capabilities into clear business use cases for enterprise and mid-market audiences.</li>
+          <li>Developed high-impact advertising playbooks for global events including Vietnam Tet, Winter Olympics, and FIFA World Cup 2026, leveraging insights on digital-first consumer behavior.</li>
+          <li>Created structured use case frameworks and industry-specific solutions to support sales enablement across key verticals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2022 — Aug 2024</div>
+        <div class="exp-company">Finoit Technologies &amp; FieldCircle</div>
+        <div class="exp-role">Manager, Marketing Communications</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-bar"></div>
+        <ul class="exp-bullets">
+          <li>Planned and executed multi-channel campaigns integrating LinkedIn, SEO, content, and email — driving a 20% increase in inbound leads and 25% better lead-to-customer conversion.</li>
+          <li>Revamped both websites with improved URL structures and content strategy, achieving a 30% average increase in organic traffic.</li>
+          <li>Designed targeted email marketing campaigns that lifted audience engagement by 40%.</li>
+          <li>Managed company-wide marketing communications, ensuring consistent messaging across all touchpoints.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Mar 2019 — Apr 2022</div>
+        <div class="exp-company">Divami Design Labs</div>
+        <div class="exp-role">Marketing Manager</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-bar"></div>
+        <ul class="exp-bullets">
+          <li>Executed ABM-driven campaigns optimizing outreach strategies and increasing sales closure rates by 20%.</li>
+          <li>Elevated Divami's global B2B site ranking from 15th to 4th globally and secured the #1 position in India.</li>
+          <li>Developed a centralized content repository improving sales team efficiency by 30%.</li>
+          <li>Led RFP and RFQ documentation, improving proposal acceptance rates through comprehensive presales scope estimates.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Aug 2018 — Feb 2019</div>
+        <div class="exp-company">Freelance</div>
+        <div class="exp-role">Brand Marketing Strategist</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-bar"></div>
+        <ul class="exp-bullets">
+          <li>Developed brand strategy for Oro Sports Village, positioning it as a premier sports and lifestyle destination in Hyderabad.</li>
+          <li>Executed digital and offline marketing including social media, event sponsorships, and OOH advertising.</li>
+          <li>Organized and marketed the Dr. Ushalakshmi Pink October Tournament (3rd Edition) for breast cancer awareness.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-period">Feb 2018 — May 2018</div>
+        <div class="exp-company">Kantar IMRB</div>
+        <div class="exp-role">Marketing Research Intern</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-bar"></div>
+        <ul class="exp-bullets">
+          <li>Conducted primary research interviewing CXOs and senior executives on market trends and competitive landscapes.</li>
+          <li>Executed retail mystery audits for the automobile spares industry, uncovering consumer buying patterns.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">Core Competencies</div>
+    <h2 class="section-title">What I <em>Bring</em><br>to the Table</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-num">01</div><div class="skill-name">Product & Content Marketing</div><div class="skill-desc">Crafting narratives that convert — from whitepapers and case studies to full-funnel content strategies that drive measurable growth.</div></div>
+    <div class="skill-card"><div class="skill-num">02</div><div class="skill-name">Brand Building & Positioning</div><div class="skill-desc">Building cohesive brand identities and positioning strategies that differentiate companies in competitive B2B landscapes.</div></div>
+    <div class="skill-card"><div class="skill-num">03</div><div class="skill-name">Digital & SEO Marketing</div><div class="skill-desc">End-to-end digital campaigns covering SEO, SEM, social media, and email — optimized for ranking, reach, and revenue.</div></div>
+    <div class="skill-card"><div class="skill-num">04</div><div class="skill-name">ABM & B2B Sales Enablement</div><div class="skill-desc">Account-Based Marketing strategies that align sales and marketing, shortening cycles and improving closure rates.</div></div>
+    <div class="skill-card"><div class="skill-num">05</div><div class="skill-name">CRM & Email Marketing</div><div class="skill-desc">Audience segmentation, drip campaigns, and engagement optimization that nurture leads through every stage of the funnel.</div></div>
+    <div class="skill-card"><div class="skill-num">06</div><div class="skill-name">Team Leadership & Cross-Functional Management</div><div class="skill-desc">Experienced in leading cross-functional marketing teams and coordinating between content, design, and sales stakeholders.</div></div>
+  </div>
+</section>
+
+<!-- ABOUT / EDUCATION -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">Background</div>
+    <h2 class="section-title">About <em>Me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>marketing leader with nearly a decade of experience</strong> spanning digital marketing, brand strategy, and B2B sales enablement in the IT sector, banking, and customer operations.</p>
+      <p>I've helped companies grow their organic presence, convert leads at higher rates, and build brands that resonate in competitive global markets. My approach is <strong>data-informed but human-centered</strong> — I believe the best marketing tells a story that genuinely matters.</p>
+      <p>Beyond campaigns and KPIs, I contribute as Vertical Head (Digital) at <strong>Managers Without Borders India</strong> and hold ongoing fellowships in next-generation marketing.</p>
+    </div>
+    <div>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-degree">MBA – Marketing</div>
+          <div class="edu-school">IBS Hyderabad</div>
+          <div class="edu-year">2019</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">B.Sc. in Information Technology</div>
+          <div class="edu-school">Kuvempu University, Shimoga</div>
+          <div class="edu-year">2012</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Virtual Campus Program – Marketing</div>
+          <div class="edu-school">The Marketing Academy</div>
+          <div class="edu-year">Ongoing</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Fundamentals of Next Gen Marketing</div>
+          <div class="edu-school">6Sense Certified · CMO Fellowship, Metvy</div>
+          <div class="edu-year">Ongoing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag" style="justify-content:center;margin-bottom:24px">Let's Connect</p>
+  <h2 class="contact-big">Let's Work<br><em>Together</em></h2>
+  <p class="contact-sub">Open to exciting marketing leadership roles and strategic collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:sahilvinayak@yahoo.com" class="contact-link"><span class="icon">✉</span> sahilvinayak@yahoo.com</a>
+    <a href="https://www.linkedin.com/in/sahil-vinayak" target="_blank" class="contact-link"><span class="icon">in</span> LinkedIn</a>
+    <a href="tel:+919014902104" class="contact-link"><span class="icon">✆</span> +91 90149 02104</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sahil Vinayak · Designed with intention · Delhi, India</p>
+</footer>
+
+<script>
+  // ─── Custom Cursor ───
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function lerpRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(lerpRing);
+  }
+  lerpRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '6px'; cursor.style.height = '6px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+      ring.style.borderColor = 'var(--accent2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'var(--accent)';
+    });
+  });
+
+  // ─── Scroll Reveal ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.stat-strip').forEach(el => observer.observe(el));
+  document.querySelectorAll('.exp-item').forEach((el, i) => {
+    el.dataset.delay = i * 80;
+    observer.observe(el);
+  });
+  document.querySelectorAll('.skill-card').forEach((el, i) => {
+    el.dataset.delay = i * 60;
+    observer.observe(el);
+  });
+
+  // ─── Counter Animation ───
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1800;
+    const startTime = performance.now();
+    const isNumber = !isNaN(parseInt(target));
+    const end = parseInt(target);
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(ease * end);
+      el.querySelector('.stat-number').innerHTML = current + suffix + (el.querySelector('.stat-number').dataset.sup || '');
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const stats = document.querySelectorAll('.stat');
+        const targets = [9, 40, 30, 1];
+        const suffixes = ['+', '%', '%', ''];
+        const labels = ['#1'];
+        stats.forEach((stat, i) => {
+          const numEl = stat.querySelector('.stat-number');
+          if (i === 3) {
+            numEl.innerHTML = '#1';
+          } else {
+            animateCounter(stat, targets[i], suffixes[i]);
+          }
+        });
+        statObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  statObserver.observe(document.querySelector('.stat-strip'));
+
+  // ─── Exp hover bar ───
+  document.querySelectorAll('.exp-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      item.querySelector('.exp-bar').style.width = '60px';
+    });
+    item.addEventListener('mouseleave', () => {
+      item.querySelector('.exp-bar').style.width = '0';
+    });
+  });
+
+  // ─── Nav shrink on scroll ───
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.padding = '14px 60px';
+    } else {
+      nav.style.padding = '24px 60px';
+    }
+  });
+
+  // ─── Parallax blobs ───
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 30;
+    const y = (e.clientY / window.innerHeight - 0.5) * 30;
+    document.querySelector('.blob-1').style.transform = `translate(${x}px, ${y}px)`;
+    document.querySelector('.blob-2').style.transform = `translate(${-x * 0.6}px, ${-y * 0.6}px)`;
+  });
+</script>
+</body>
+</html>
